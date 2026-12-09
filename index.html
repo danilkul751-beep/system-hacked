@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM HACKED</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080808;
+  color: #ff2929;
+  font-family: monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+.container { max-width: 600px; width: 100%; }
+h1 {
+  font-size: clamp(35px, 9vw, 65px);
+  text-shadow: 0 0 20px red;
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+  from { opacity: 1; }
+  to { opacity: .5; }
+}
+.warning { font-size: 18px; }
+.bar {
+  height: 15px;
+  background: #292929;
+  border: 1px solid red;
+  margin: 25px 0;
+}
+.progress {
+  height: 100%;
+  width: 0%;
+  background: red;
+  transition: width .2s;
+}
+#status { color: #ff5555; }
+#result {
+  display: none;
+  color: #00ff83;
+  font-size: 26px;
+  margin-top: 30px;
+}
+.terminal {
+  color: #777;
+  text-align: left;
+  min-height: 100px;
+  font-size: 13px;
+}
+button {
+  background: #ff2020;
+  border: none;
+  color: white;
+  padding: 15px 25px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>⚠ SYSTEM HACKED</h1>
+  <p class="warning">UNAUTHORIZED ACCESS DETECTED</p>
+  <p id="status">Initializing simulation...</p>
+
+  <div class="bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="terminal" id="terminal"></div>
+
+  <div id="result">
+    😂 JUST KIDDING!<br><br>
+    YOU GOT PRANKED!<br>
+    <small>Your device is safe. This was only a joke.</small>
+  </div>
+
+  <button id="restart" onclick="start()">RUN AGAIN</button>
+</div>
+
+<script>
+const messages = [
+  "> Initializing fake security simulation...",
+  "> Checking fictional system files...",
+  "> Running visual effects...",
+  "> Simulating security scan...",
+  "> No real data is being accessed.",
+  "> Preparing the prank..."
+];
+
+let timer;
+
+function start() {
+  clearInterval(timer);
+  let progress = 0;
+  let line = 0;
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("restart").style.display = "none";
+  document.getElementById("terminal").innerHTML = "";
+  document.getElementById("status").textContent = "Scanning...";
+
+  timer = setInterval(() => {
+    progress += 2;
+    document.getElementById("progress").style.width = progress + "%";
+
+    if (progress % 16 === 0 && line < messages.length) {
+      document.getElementById("terminal").innerHTML +=
+        messages[line++] + "<br>";
+    }
+
+    if (progress >= 100) {
+      clearInterval(timer);
+      document.getElementById("status").textContent = "Simulation complete!";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("restart").style.display = "inline-block";
+    }
+  }, 100);
+}
+
+start();
+</script>
+</body>
+</html>
